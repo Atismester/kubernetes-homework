@@ -2,11 +2,10 @@
 python:
   image:
     repository: atismester/python-homework
-    tag: "1.0"
+    tag: "2.0"
     pullPolicy: IfNotPresent
-  replicas: 2
   containerPort: 5000
-  appMessage: "Hello from Python!"
+  appMessage: "Hello from Helm - NVC5PP"
   service:
     port: 5055
   resources:
@@ -27,7 +26,7 @@ hpa:
 nginx:
   image: nginx:1.27-alpine
   replicas: 1
-  appName: "Kubernetes homework - NVC5PP"
+  appName: "Kubernetes homework - NVC5PP - Helm revizio 2"
   service:
     type: NodePort
     port: 80

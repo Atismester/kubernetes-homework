@@ -6,7 +6,6 @@ metadata:
   labels:
     app: python-backend
 spec:
-  replicas: {{ .Values.python.replicas }}
   selector:
     matchLabels:
       app: python-backend

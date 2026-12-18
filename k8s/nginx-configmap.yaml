@@ -47,7 +47,7 @@ data:
     </style>
     </head>
     <body>
-      <h1>Kubernetes homework - NVC5PP</h1>
+      <h1>Kubernetes homework - NVC5PP - 2. verzio</h1>
       <p class="sub">Nginx frontend, Python backend, Kubernetes HPA and Helm</p>
 
       <button onclick="call('/api/message')">Backend message</button>

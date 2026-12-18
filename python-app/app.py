@@ -19,7 +19,7 @@ from flask import Flask, jsonify, request
 
 APP_MODE = os.getenv("APP_MODE", "server")
 APP_VERSION = os.getenv("APP_VERSION", "1.0")
-APP_MESSAGE = os.getenv("APP_MESSAGE", "Hello from Python!")
+APP_MESSAGE = os.getenv("APP_MESSAGE", "Hello from Python 2.0 - NVC5PP")
 MAX_COMPUTE_SECONDS = 15
 
 logging.basicConfig(
