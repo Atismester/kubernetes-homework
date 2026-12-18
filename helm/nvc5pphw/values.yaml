@@ -1,0 +1,56 @@
+# Python backend
+python:
+  image:
+    repository: atismester/python-homework
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  containerPort: 5000
+  appMessage: "Hello from Python!"
+  service:
+    port: 5055
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+# Horizontal Pod Autoscaler for the Python backend
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+# Nginx frontend
+nginx:
+  image: nginx:1.27-alpine
+  replicas: 1
+  appName: "Kubernetes homework - NVC5PP"
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 31555
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+# Load generator - same image as the backend, different APP_MODE
+loadGenerator:
+  replicas: 1
+  config:
+    requestInterval: "1"
+    computeDuration: "5"
+    concurrentRequests: "3"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"

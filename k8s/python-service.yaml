@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: nvc5pp
+  labels:
+    app: python-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+  - name: http
+    protocol: TCP
+    port: 5055
+    targetPort: 5000

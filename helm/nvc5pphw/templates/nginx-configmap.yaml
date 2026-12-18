@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+            proxy_set_header Host              $host;
+            proxy_set_header X-Real-IP         $remote_addr;
+            proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_read_timeout 60s;
+        }
+
+        location /health {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+            proxy_set_header Host $host;
+        }
+    }
+  index.html: |
+    <!doctype html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Values.nginx.appName }}</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto;
+             padding: 0 20px; line-height: 1.6; color: #16222e; background: #f3f6f8; }
+      h1 { font-size: 28px; margin-bottom: 4px; }
+      p.sub { color: #566; margin-top: 0; }
+      button { font: inherit; padding: 9px 16px; margin: 4px 6px 4px 0; cursor: pointer;
+               border: 1px solid #0a6e8c; background: #fff; color: #0a6e8c; border-radius: 3px; }
+      button:hover { background: #0a6e8c; color: #fff; }
+      pre { background: #13202b; color: #d9e4eb; padding: 14px 16px; border-radius: 4px;
+            overflow-x: auto; min-height: 60px; }
+    </style>
+    </head>
+    <body>
+      <h1>{{ .Values.nginx.appName }}</h1>
+      <p class="sub">Nginx frontend, Python backend, Kubernetes HPA and Helm</p>
+
+      <button onclick="call('/api/message')">Backend message</button>
+      <button onclick="call('/api/info')">Backend info</button>
+      <button onclick="call('/api/compute?seconds=5')">CPU calculation (5 s)</button>
+
+      <pre id="out">Click a button.</pre>
+
+    <script>
+    async function call(path) {
+      const out = document.getElementById('out');
+      out.textContent = 'GET ' + path + ' ...';
+      const t0 = performance.now();
+      try {
+        const r = await fetch(path);
+        const data = await r.json();
+        const ms = Math.round(performance.now() - t0);
+        out.textContent = 'GET ' + path + '  (' + r.status + ', ' + ms + ' ms)\n\n'
+                        + JSON.stringify(data, null, 2);
+      } catch (e) {
+        out.textContent = 'GET ' + path + '\n\nERROR: ' + e;
+      }
+    }
+    </script>
+    </body>
+    </html>
